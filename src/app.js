@@ -20,14 +20,12 @@ app.get('/hello', (req, res) => {
   res.send(`Hello, ${name}`);
 });
 
-// Intentionally vulnerable teaching example: user input is concatenated
-// directly into a SQL query so CodeQL can detect SQL injection and
-// Copilot Autofix can propose a parameterized-query fix.
+// Use parameterized query to prevent SQL injection from user-controlled input.
 app.get('/user', (req, res) => {
   const id = req.query.id;
-  const query = `SELECT id, name FROM users WHERE id = ${id}`;
+  const query = 'SELECT id, name FROM users WHERE id = ?';
 
-  connection.query(query, (error, results) => {
+  connection.query(query, [id], (error, results) => {
     if (error) {
       res.status(500).json({ error: 'database error' });
       return;
