@@ -1,0 +1,1 @@
+{"dependencies":{"express":"^4.21.2","lodash":"4.17.20","mysql2":"^3.11.5"},"description":"Intentionally vulnerable teaching demo for Dependabot and GitHub Copilot Autofix. Do not deploy.","engines":{"node":">=20"},"main":"src/app.js","name":"dependabot-autofix-demo","private":true,"scripts":{"start":"node src/app.js","test":"node --test"},"version":"1.0.0"}
